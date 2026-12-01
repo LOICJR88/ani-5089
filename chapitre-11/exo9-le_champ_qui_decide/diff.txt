@@ -1,0 +1,11 @@
+Comparaison des fichiers C:\USERS\JR\main_simulateur.cpp et C:\USERS\JR\MAIN_CASQUE.CPP
+***** C:\USERS\JR\main_simulateur.cpp
+        nkxr::NkXrSessionDesc desc;
+        desc.backend = nkxr::NkXrBackendType::NK_XR_BACKEND_SIMULATOR;
+        desc.window = &fenetre;
+***** C:\USERS\JR\MAIN_CASQUE.CPP
+        nkxr::NkXrSessionDesc desc;
+        desc.backend = nkxr::NkXrBackendType::NK_XR_BACKEND_OPENXR;
+        desc.window = &fenetre;
+*****
+
