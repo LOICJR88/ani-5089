@@ -1,3 +1,11 @@
-Ce que l'en-tete annonce : (fichier lu : NkXrSession.cpp, avec sa déclaration NkXrSession.h) la session est le point d'entrée unique de l'application XR : cycle de vie, boucle de trame, espaces, swapchains et actions passent par elle. C'est une enveloppe mince mais vigilante autour du backend : elle refuse et journalise les transitions illégales et les trames mal imbriquées, pour que le simulateur se montre déjà aussi exigeant qu'un casque, qui lui sanctionnerait en silence. La session possède les swapchains, tandis que le backend possède le suivi et le matériel.
+Fichier lu : Kernel/Runtime/NKXR/src/NKXR/NkXrSession.cpp (315 lignes)
 
-Remarque après lecture du code : la promesse de journaliser chaque refus n'est pas tenue partout. SyncActions rend false sans message quand aucun jeu d'actions n'est attaché ou quand la session n'est pas FOCUSED.
+Ce que l'en-tete annonce :
+L'en-tete (lignes 1 a 14) annonce trois choses : des garde-fous sur le cycle de vie et sur la boucle de frame, la possession des swapchains, et la delegation au backend (lignes 5-6). Il ajoute un engagement (lignes 9-10) : chaque refus est journalise, parce qu'une transition illegale silencieuse est la premiere cause de "ca marche sur le simulateur, pas sur le casque". Autrement dit, la session est un mince emballage vigilant : elle ne fait pas le travail XR, elle verifie que l'application l'appelle dans le bon ordre et elle le dit a voix haute quand ce n'est pas le cas.
+
+Ce que l'en-tete ne dit pas :
+- Le fichier contient aussi la fabrique de backend NkXrBackendFactory (lignes 26-57), alors que l'en-tete ne parle que de la session. C'est la seule partie qui connait les deux backends concrets : les includes des lignes 17 et 18 le montrent.
+- Les methodes de la session se repartissent en deux familles : celles qui gardent un etat ou une regle (Create, Destroy, Begin, End, WaitFrame, BeginFrame, EndFrame, CreateSwapchain, DestroySwapchain, AttachActionSet, SyncActions) et celles qui ne font que relayer vers mBackend (la grande majorite, par exemple lignes 95-128 et 264-306).
+
+Une promesse pas tenue partout :
+L'engagement "chaque refus est journalise" n'est pas respecte a la lettre. Ces refus sont silencieux : SyncActions renvoie false sans rien dire quand aucun jeu d'actions n'est attache (ligne 253) et quand l'etat n'est pas FOCUSED (lignes 258-260) ; CreateSwapchain renvoie nullptr sans message si l'allocation echoue (lignes 209-211) ; Create renvoie nullptr sans message de la session quand le backend est refuse (lignes 63-65), sans doute parce que c'est le backend qui journalise, mais ce fichier ne permet pas de le verifier.

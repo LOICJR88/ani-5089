@@ -1,20 +1,19 @@
-Ce que ce fichier expose : (fichier lu : NkXrSession.cpp, avec sa déclaration NkXrSession.h)
+Fichier lu : Kernel/Runtime/NKXR/src/NKXR/NkXrSession.cpp (315 lignes)
 
-La classe NkXrSession, dont toutes les méthodes sont publiques :
-- Création et destruction : Create, Destroy (statiques).
-- Liaison graphique et casque : GetVulkanRequirements, GetVulkanPhysicalDevice, BindVulkan, CreateHmdSwapchains, SubmitEyes.
-- Système : GetSystemInfo, GetState, PollEvent.
-- Cycle de vie : Begin, End, RequestExit.
-- Boucle de trame : WaitFrame, BeginFrame, EndFrame.
-- Vues et espaces : LocateViews, LocateSpace.
-- Swapchains : CreateSwapchain, DestroySwapchain.
-- Actions et mains : AttachActionSet, SyncActions, GetActionStateBool, GetActionStateFloat, GetActionStateVec2, LocateActionPose, ApplyHaptic, LocateHand.
-- Mesure et affichage : GetPerfMetrics, GetDisplayRefreshRates, GetDisplayRefreshRate, RequestDisplayRefreshRate, GetVisibilityMask.
-- Temps : Now (statique).
-- Constructeur et destructeur : publics pour l'allocateur, mais le chemin prévu reste Create et Destroy.
+Ce que ce fichier expose :
+Le fichier definit deux classes : NkXrBackendFactory et NkXrSession. Seule NkXrSession est la frontiere utile a une application. Je classe ses methodes selon ce qu'elles apportent a l'appelant.
 
-Le .cpp définit aussi Create et Destroy de NkXrBackendFactory, qui ne sont pas déclarés dans NkXrSession.h.
+Le coeur de la frontiere, ce qu'une application appelle a chaque lancement ou a chaque image :
+- Cycle de vie : Create (ligne 61), Destroy (76), Begin (130), End (138), RequestExit (147), GetState (122), PollEvent (126), GetSystemInfo (118).
+- Boucle de frame : WaitFrame (153), BeginFrame (161), EndFrame (173), puis LocateViews (197) et LocateSpace (201) pour savoir ou sont les yeux et les espaces, et Now (308) pour l'horloge.
+- Images : CreateSwapchain (207) et DestroySwapchain (222). La session en est proprietaire.
+- Entrees : AttachActionSet (239), SyncActions (251), GetActionStateBool/Float/Vec2 (264-274), LocateActionPose (276), LocateHand (284), ApplyHaptic (280).
+- Confort et mesure : GetPerfMetrics (288), GetDisplayRefreshRates / GetDisplayRefreshRate / RequestDisplayRefreshRate (292-302), GetVisibilityMask (304).
 
-Restent cachés : le backend, la liste des swapchains et deux drapeaux (trame ouverte, actions attachées).
+Frontiere reservee a l'integration graphique, plus proche de la plomberie :
+GetVulkanRequirements (95), GetVulkanPhysicalDevice (99), BindVulkan (103), CreateHmdSwapchains (107), SubmitEyes (111). Elles relaient telles quelles vers le backend, sans aucun garde-fou. Un moteur de rendu les appelle pour brancher le casque, une application de jeu normale ne devrait pas en avoir besoin.
 
-Contrainte d'ordre imposée à l'appelant : les exigences Vulkan avant la création du device, le choix de la carte pendant, la liaison après.
+La plomberie interne, que l'application n'appelle pas :
+NkXrBackendFactory::Create (28) et NkXrBackendFactory::Destroy (50). Elles ne sont utilisees que par NkXrSession::Create (ligne 62) et NkXrSession::Destroy (ligne 90).
+
+Ce qui distingue une methode gardee d'un simple relais : les methodes gardees portent une regle (etat READY, STOPPING ou FOCUSED, frame ouverte ou non, jeu d'actions deja attache) et la journalisent ; les relais n'ont qu'une ligne et laissent le backend decider.

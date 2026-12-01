@@ -1,5 +1,13 @@
-Decision 1 : (fichier lu : NkXrSession.cpp, avec sa déclaration NkXrSession.h) EndFrame refuse une couche dont l'image est encore acquise. Cela évite un défaut de synchronisation qui apparaîtrait comme un scintillement à l'écran, sans indice sur sa cause. L'erreur est attrapée là où on peut la nommer.
+Fichier lu : Kernel/Runtime/NKXR/src/NKXR/NkXrSession.cpp (315 lignes)
 
-Decision 2 : AttachActionSet n'accepte qu'un seul attachement. Cela évite d'invalider des handles déjà distribués à l'application, qui continuerait à s'en servir alors qu'ils ne désignent plus la bonne action.
+Decision 1 : une swapchain oubliee est liberee a la destruction de la session, mais en le disant (lignes 80-88).
+Le commentaire des lignes 80-82 dit : "Les swapchains survivantes sont liberees ici : l'app qui oublie les siennes ne fuit pas, mais le journal le dit — c'est un bug d'app, pas un service." Le code correspondant journalise un avertissement avec le nombre de swapchains restantes (lignes 83-85) puis les supprime (lignes 86-88).
+Ce que ca evite : une fuite de memoire (et de ressources GPU) quand l'application oublie un DestroySwapchain, et en meme temps le defaut inverse, qui serait de nettoyer en silence. Si la session nettoyait sans rien dire, le bug de l'application deviendrait invisible et deviendrait l'usage normal.
 
-Decision 3 : SyncActions ne transmet les entrées que lorsque la session est FOCUSED. Cela évite que l'application réagisse à des clics destinés à un menu système ou à une autre application du casque.
+Decision 2 : refuser EndFrame quand une couche reference une image encore acquise (lignes 178-190).
+Le commentaire des lignes 178-180 dit : "Une couche qui reference une image encore acquise est le bug de synchronisation classique : l'attraper ICI, ou il est nommable, plutot que comme un scintillement inexplique a l'ecran." Le test est a la ligne 184, le message nomme l'oeil a la ligne 185.
+Ce que ca evite : un scintillement ou une image corrompue a l'ecran, dont la cause serait presque impossible a retrouver, parce que le compositeur lirait une image que l'application est encore en train de dessiner. Le cout est qu'une frame est perdue, mais l'erreur est nommee au moment ou elle se produit.
+
+Decision 3 : ne router les entrees qu'en etat FOCUSED (lignes 255-260).
+Le commentaire des lignes 255-257 dit : "Les entrees ne sont routees qu'en FOCUSED — c'est le contrat qui evite qu'une app recoive les clics pendant qu'un menu systeme (ou une autre app du casque) a la main." Le test est aux lignes 258-260 : si l'etat n'est pas NK_XR_STATE_FOCUSED, SyncActions renvoie false.
+Ce que ca evite : qu'une application reagisse a des boutons presses par l'utilisateur dans le menu systeme ou dans une autre application, c'est-a-dire des actions fantomes. Le cout, que le fichier ne cache pas, est que ce refus est silencieux (aucun journal), contrairement a la promesse de l'en-tete (lignes 9-10).

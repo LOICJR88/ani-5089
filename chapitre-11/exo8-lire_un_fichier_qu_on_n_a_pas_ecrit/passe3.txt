@@ -1,15 +1,20 @@
-Ma question : (fichier lu : NkXrSession.cpp) que se passe-t-il si l'application appelle EndFrame alors que la swapchain d'un oeil est encore acquise ?
+Fichier lu : Kernel/Runtime/NKXR/src/NKXR/NkXrSession.cpp (315 lignes)
+
+Ma question :
+Si une application oublie d'appeler ReleaseImage sur une swapchain avant EndFrame, que fait la session de cet EndFrame, et dans quel etat laisse-t-elle la boucle de frame ?
 
 Le chemin que j'ai suivi :
-1. WaitFrame refuse de continuer si une trame est déjà ouverte (mFrameOpen).
-2. BeginFrame demande au backend d'ouvrir la trame, et ne met mFrameOpen à true que si le backend a réussi.
-3. EndFrame vérifie d'abord qu'une trame est ouverte, sinon il refuse et le journalise.
-4. Si une couche de projection est fournie, il parcourt les deux yeux et demande à chaque swapchain, si elle existe, IsAcquired().
-5. Dans NkXrSwapchain.h, IsAcquired() renvoie le drapeau mAcquired : faux au départ, mis à vrai par AcquireImage, remis à faux par ReleaseImage.
-6. Si une image est encore acquise, EndFrame journalise l'oeil fautif et le ReleaseImage manquant, remet mFrameOpen à false et rend false.
-7. Dans ce cas, mBackend->EndFrame n'est jamais appelé.
-8. Sinon, mFrameOpen repasse à false et la trame est transmise au backend.
+1. L'application appelle NkXrSession::EndFrame (ligne 173) avec une NkXrFrameEndInfo qui reference ses swapchains dans info.projection.
+2. Ligne 174 : si mFrameOpen est faux, refus immediat, "aucune frame ouverte" (ligne 175). Dans notre cas la frame a bien ete ouverte par BeginFrame (ligne 169 : mFrameOpen = true), donc on passe.
+3. Ligne 181 : le controle ne se fait que si info.projection n'est pas nul. Sans couche de projection, rien n'est verifie ici.
+4. Lignes 182-183 : pour chacun des deux yeux, on lit la swapchain de la couche (info.projection->views[eye].swapchain).
+5. Ligne 184 : si elle n'est pas nulle et que sc->IsAcquired() est vrai, c'est le cas de mon oubli. IsAcquired est defini dans NkXrSwapchain.h, ligne 101 (il renvoie le booleen mAcquired) : il indique qu'une image a ete acquise et pas encore rendue par ReleaseImage.
+6. Ligne 185 : la session journalise une erreur qui nomme l'oeil ("la swapchain de l'oeil %u est encore acquise (ReleaseImage manquant)").
+7. Ligne 186 : mFrameOpen repasse a false, puis ligne 187 : return false. Le backend n'est jamais appele (la ligne 192 n'est pas atteinte).
+8. Consequence pour la suite : au prochain tour, WaitFrame (ligne 154) ne refusera plus, parce que mFrameOpen est faux. L'application peut donc se reprendre en rendant l'image et en rejouant une frame normale. La frame fautive est perdue : rien n'a ete soumis.
+Sans ce controle, on arriverait ligne 192 avec mFrameOpen deja remis a false (ligne 191) et on passerait la couche au backend.
 
-Réponse : la session refuse la trame avant qu'elle atteigne le backend, avec un message qui nomme la cause, au lieu de laisser apparaître un scintillement inexpliqué.
-
-Ce qui me reste ouvert : la session se considère fermée alors que le backend n'a pas reçu la fin de la trame. Les fichiers lus ne disent pas comment le backend réagit au BeginFrame suivant.
+Ce que mes fichiers ne permettent pas de dire :
+- Je ne sais pas ce que le backend fait d'une frame ouverte par son BeginFrame (ligne 166) et dont l'EndFrame n'arrive jamais : avec OpenXR, une frame commencee doit etre terminee, mais le fichier du backend n'a pas ete lu.
+- Seul info.projection est controle. Je ne vois pas dans ce fichier d'autres types de couches, donc je ne peux pas dire si elles existent et si elles echappent a la verification.
+- Je n'ai pas execute le code : tout ceci vient de la lecture, pas d'un essai.
