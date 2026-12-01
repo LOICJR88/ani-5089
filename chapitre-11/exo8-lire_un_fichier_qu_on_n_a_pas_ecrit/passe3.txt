@@ -1,0 +1,15 @@
+Ma question : (fichier lu : NkXrSession.cpp) que se passe-t-il si l'application appelle EndFrame alors que la swapchain d'un oeil est encore acquise ?
+
+Le chemin que j'ai suivi :
+1. WaitFrame refuse de continuer si une trame est déjà ouverte (mFrameOpen).
+2. BeginFrame demande au backend d'ouvrir la trame, et ne met mFrameOpen à true que si le backend a réussi.
+3. EndFrame vérifie d'abord qu'une trame est ouverte, sinon il refuse et le journalise.
+4. Si une couche de projection est fournie, il parcourt les deux yeux et demande à chaque swapchain, si elle existe, IsAcquired().
+5. Dans NkXrSwapchain.h, IsAcquired() renvoie le drapeau mAcquired : faux au départ, mis à vrai par AcquireImage, remis à faux par ReleaseImage.
+6. Si une image est encore acquise, EndFrame journalise l'oeil fautif et le ReleaseImage manquant, remet mFrameOpen à false et rend false.
+7. Dans ce cas, mBackend->EndFrame n'est jamais appelé.
+8. Sinon, mFrameOpen repasse à false et la trame est transmise au backend.
+
+Réponse : la session refuse la trame avant qu'elle atteigne le backend, avec un message qui nomme la cause, au lieu de laisser apparaître un scintillement inexpliqué.
+
+Ce qui me reste ouvert : la session se considère fermée alors que le backend n'a pas reçu la fin de la trame. Les fichiers lus ne disent pas comment le backend réagit au BeginFrame suivant.

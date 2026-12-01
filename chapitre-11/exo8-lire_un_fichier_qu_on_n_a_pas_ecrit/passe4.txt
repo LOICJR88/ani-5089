@@ -1,0 +1,5 @@
+Decision 1 : (fichier lu : NkXrSession.cpp, avec sa déclaration NkXrSession.h) EndFrame refuse une couche dont l'image est encore acquise. Cela évite un défaut de synchronisation qui apparaîtrait comme un scintillement à l'écran, sans indice sur sa cause. L'erreur est attrapée là où on peut la nommer.
+
+Decision 2 : AttachActionSet n'accepte qu'un seul attachement. Cela évite d'invalider des handles déjà distribués à l'application, qui continuerait à s'en servir alors qu'ils ne désignent plus la bonne action.
+
+Decision 3 : SyncActions ne transmet les entrées que lorsque la session est FOCUSED. Cela évite que l'application réagisse à des clics destinés à un menu système ou à une autre application du casque.

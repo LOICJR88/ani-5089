@@ -1,0 +1,20 @@
+Ce que ce fichier expose : (fichier lu : NkXrSession.cpp, avec sa déclaration NkXrSession.h)
+
+La classe NkXrSession, dont toutes les méthodes sont publiques :
+- Création et destruction : Create, Destroy (statiques).
+- Liaison graphique et casque : GetVulkanRequirements, GetVulkanPhysicalDevice, BindVulkan, CreateHmdSwapchains, SubmitEyes.
+- Système : GetSystemInfo, GetState, PollEvent.
+- Cycle de vie : Begin, End, RequestExit.
+- Boucle de trame : WaitFrame, BeginFrame, EndFrame.
+- Vues et espaces : LocateViews, LocateSpace.
+- Swapchains : CreateSwapchain, DestroySwapchain.
+- Actions et mains : AttachActionSet, SyncActions, GetActionStateBool, GetActionStateFloat, GetActionStateVec2, LocateActionPose, ApplyHaptic, LocateHand.
+- Mesure et affichage : GetPerfMetrics, GetDisplayRefreshRates, GetDisplayRefreshRate, RequestDisplayRefreshRate, GetVisibilityMask.
+- Temps : Now (statique).
+- Constructeur et destructeur : publics pour l'allocateur, mais le chemin prévu reste Create et Destroy.
+
+Le .cpp définit aussi Create et Destroy de NkXrBackendFactory, qui ne sont pas déclarés dans NkXrSession.h.
+
+Restent cachés : le backend, la liste des swapchains et deux drapeaux (trame ouverte, actions attachées).
+
+Contrainte d'ordre imposée à l'appelant : les exigences Vulkan avant la création du device, le choix de la carte pendant, la liaison après.
