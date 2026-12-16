@@ -8,9 +8,6 @@ if (locoDt < 0.f || locoDt > 0.25f) {
 // const NkVec3f avant  = nkxr::NkXrForward(views[0].orientation);
 // const NkVec3f droite = NkVec3f(-avant.z, 0.f, avant.x);
 // worldOffset = worldOffset + (avant * stick.y + droite * stick.x) * (2.5f * locoDt);
-// Elle fait quatre fautes : elle plonge quand on regarde en bas, elle monte quand
-// on regarde en haut, elle roule si la tete est inclinee, et elle ne se protege
-// pas du regard vertical. (regard-bas.png : la camera est passee sous le sol.)
 
 nkxr::NkXrActionStateVec2 moveState;
 if (xrSession->GetActionStateVec2(actMove, moveState) && moveState.active && haveViews) {
