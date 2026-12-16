@@ -1,0 +1,5 @@
+Reglages choisis : deplacement et rotation continus ; crans de 30 degres ; vignettage modere ; essai sur NKXRDemo en simulateur a l'ecran
+Duree de l'essai : 5 minutes (personne prevenue avant et libre d'arreter, je suis reste a cote, aucun signe de malaise observe)
+Note de 1 a 10 : 7
+Le plus desagreable : Quand j'ai bougé la souris d'un coup, la vue a tourné beaucoup plus que ma main
+A quel moment precis : quand j'ai tourné à la souris pour regarder derrière moi en continuant d'appuyer sur la flèche avant

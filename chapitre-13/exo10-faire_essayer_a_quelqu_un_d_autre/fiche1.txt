@@ -1,0 +1,5 @@
+Reglages choisis : teleportation ; rotation par crans de 30 degres ; aucun vignettage ; essai sur NKXRDemo en simulateur a l'ecran
+Duree de l'essai : 5 minutes (personne prevenue avant et libre d'arreter, je suis reste a cote, aucun signe de malaise observe)
+Note de 1 a 10 : 8
+Le plus desagreable : Quand j'ai tourné la souris pour regarder derrière moi en gardant la flèche avant appuyée
+A quel moment precis : je regardais vers le sol et me deplacais au manche
