@@ -1,10 +1,6 @@
 #include <iostream>
 #include <string>
 
-// Les quatre reglages du chapitre 17, proposes AVANT la premiere experience.
-// Les valeurs par defaut sont les valeurs prudentes : on concoit pour la
-// personne la plus sensible.
-
 enum class Deplacement { Teleportation, Continu, LesDeux };
 enum class Rotation { Crans, Continue, LesDeux };
 enum class Vignettage { Aucun, Modere, Fort };
@@ -16,8 +12,6 @@ struct Reglages {
     Vignettage vignettage = Vignettage::Modere;
 };
 
-// Pose une question a choix numerotes. Entree vide, texte invalide ou fin de
-// saisie : on renvoie le defaut (jamais de blocage devant le reglage).
 static int Demander(const std::string& question, const std::string& options,
                     int nombreChoix, int defaut) {
     std::cout << question << "\n" << options
@@ -87,15 +81,12 @@ static const char* NomVignettage(Vignettage v) {
 }
 
 int main() {
-    // Les reglages passent AVANT la premiere experience, pas apres.
     const Reglages r = ProposerAvantLaPremiereExperience();
 
-    // Ligne a recopier dans la fiche, sur la ligne "Reglages choisis :".
     std::cout << "\nReglages choisis : deplacement " << NomDeplacement(r.deplacement)
               << ", rotation " << NomRotation(r.rotation)
               << ", crans de " << r.angleCransDegres << " degres"
               << ", vignettage " << NomVignettage(r.vignettage) << "\n";
 
-    // C'est ici, et seulement ici, que l'experience commencerait.
     return 0;
 }
