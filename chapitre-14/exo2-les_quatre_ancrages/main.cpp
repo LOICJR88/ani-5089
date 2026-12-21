@@ -1,7 +1,6 @@
 #include <iostream>
 #include <string>
 
-// La nature de l'information decide de l'ancrage recommande.
 static std::string Recommande(const std::string& nature) {
     if (nature == "LIEU") return "MONDE";
     if (nature == "EMPORTE") return "CORPS";
@@ -27,7 +26,7 @@ int main() {
 
         std::string verdict;
         if (recommande == "INCONNU") {
-            // Teste en premier : vrai quel que soit l'ancrage employe.
+
             verdict = "INCONNU";
         } else if (ancrage == recommande) {
             verdict = "OK";
@@ -36,7 +35,7 @@ int main() {
             verdict = "SE DEROBE";
             ++derobent;
         } else {
-            verdict = "MAUVAIS ANCRAGE";   // compte nulle part
+            verdict = "MAUVAIS ANCRAGE";  
         }
 
         std::cout << info << ' ' << recommande << ' ' << verdict << '\n';
