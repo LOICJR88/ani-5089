@@ -1,0 +1,5 @@
+Ma hauteur de lettre : 26 mm, calculee dans le code par 1500 / 57 (1500 mm = distance de reference). Je garde cette taille aux trois distances.
+
+A quelle distance ca cesse d'etre lisible : a 3 metres. La lettre fait environ 50 pixels a 75 cm, 26 pixels a 1,50 m et 13 pixels a 3 m (oeil gauche rendu en 1920x2160). Sous 20 pixels la lecture devient penible : a 3 m on devine plus qu'on ne lit.
+
+Ce que j'ai supprime du texte : la version longue etait "Bienvenue dans la salle des objets. Pour faire rougir le cube, maintenez le clic gauche. Appuyez sur Echap pour quitter." (plus de 100 caracteres). J'ai retire la formule d'accueil et les phrases completes pour garder trois lignes, 47 caracteres : SALLE DES OBJETS / CLIC : CUBE ROUGE / ECHAP : SORTIR.
