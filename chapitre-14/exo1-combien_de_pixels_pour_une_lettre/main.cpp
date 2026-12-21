@@ -15,14 +15,13 @@ int main() {
         long long distance = 0;
         std::cin >> nom >> hauteur >> distance;
 
-        // Distance nulle : tout reste a zero, sans division.
         long long angle = 0;
         long long pixels = 0;
         long long minimum = 0;
         if (distance != 0) {
-            angle = hauteur * 5700 / distance;   // centiemes de degre
-            pixels = densite * angle / 100;      // multiplier avant de diviser
-            minimum = distance / 57;             // millimetres
+            angle = hauteur * 5700 / distance;  
+            pixels = densite * angle / 100;      
+            minimum = distance / 57;             
         }
 
         std::string verdict;
@@ -30,7 +29,7 @@ int main() {
             verdict = "ILLISIBLE";
             ++illisibles;
         } else if (pixels < 20) {
-            verdict = "PENIBLE";                 // compte nulle part
+            verdict = "PENIBLE";                 
         } else {
             verdict = "LISIBLE";
             ++lisibles;
