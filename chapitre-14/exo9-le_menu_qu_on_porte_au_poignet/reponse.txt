@@ -1,0 +1,5 @@
+Mon seuil de produit scalaire : 0,6. Je calcule le produit scalaire entre la normale de la paume gauche (axe +X de la pose de paume) et l'oppose de la direction du regard. Le menu n'apparait qu'au-dessus de 0,6, soit un angle d'environ 53 degres au maximum. Poignet tourne, je mesure 0,98 ; poignet baisse, 0,00. Le simulateur ne sachant pas tourner un poignet, le geste y est simule par une rotation composee sur la pose de paume (touche T).
+
+Pourquoi j'emploie la pose de visee : la pose de paume dit ou se trouve la main, elle sert a y attacher un objet. La pose de visee est calibree pour que le pointage paraisse naturel. Un rayon parti de la paume partirait de travers, l'utilisateur raterait les boutons sans comprendre pourquoi.
+
+Ce que j'ai ajoute pour qu'on ne rate pas les boutons : 1) le rayon est dessine, avec un point a son extremite, pour voir ou l'on pointe. 2) Les cibles sont grandes : 12 cm sur 3 cm a environ 40 cm, soit 17 degres sur 4 degres, avec une zone sensible de 3 mm de plus tout autour ; le bouton vise devient jaune et s'elargit. 3) Une vibration courte est declenchee quand le rayon entre sur un bouton (le simulateur ne la fait pas sentir).
