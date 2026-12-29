@@ -1,4 +1,3 @@
-// Compilation : clang++ -std=c++17 -Wall decouverte.cpp -o decouverte.exe -lws2_32
 #ifndef WIN32_LEAN_AND_MEAN
 #define WIN32_LEAN_AND_MEAN
 #endif
