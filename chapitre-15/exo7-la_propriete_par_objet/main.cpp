@@ -30,7 +30,7 @@ int main()
 
         if (action == "SAISIR")
         {
-            if (proprietaire == hote)
+            if (proprietaire == hote && acteur != hote)
             {
                 proprietaire = acteur;
                 std::cout << "ACCORDE\n";
