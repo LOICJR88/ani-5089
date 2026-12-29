@@ -1,0 +1,8 @@
+Mes deux ports :
+Le port 7776 sert uniquement aux balises de decouverte, et le port de jeu (7777 par defaut) est annonce dans chaque balise. Les separer evite de devoir trier les deux sortes de paquets a chaque reception. Les deux sockets sont non bloquants : quand rien n'est arrive, recvfrom rend la main tout de suite et la boucle continue.
+
+Comment je retire un hote parti :
+Chaque hote est range sous son adresse IP et son port de jeu, avec l'instant de sa derniere balise. A chaque tour de boucle, je calcule son age. Au-dela de 3 secondes, soit trois balises manquees, je le retire de la liste, car aucun message d'au revoir n'est garanti sur un reseau.
+
+Quand la saisie manuelle sert :
+Elle sert quand le reseau bloque la diffusion, par exemple sur le WiFi d'une ecole. On tape l'adresse IP et le port de jeu de l'autre machine, le programme lui envoie une demande chaque seconde, et elle repond par une balise. Je l'ai testee avec la diffusion coupee.
