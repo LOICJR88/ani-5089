@@ -10,7 +10,6 @@ int main()
         return 0;
     }
 
-    // Un dernier numero applique par expediteur. Absent = 0.
     std::map<std::string, long long> dernierApplique;
     int appliques = 0;
     int jetes = 0;
@@ -24,7 +23,6 @@ int main()
             break;
         }
 
-        // operator[] cree l'expediteur inconnu avec la valeur 0.
         long long& dernier = dernierApplique[expediteur];
 
         std::cout << ordre << ' ' << expediteur << ' ' << numero << ' ';
