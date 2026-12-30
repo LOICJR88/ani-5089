@@ -197,13 +197,11 @@ static void remplir(unsigned char* paquet, std::uint32_t id, std::uint32_t numer
     std::memcpy(paquet + 8, poses, sizeof(poses));
 }
 
-// Interpolation entre deux paquets (position en mm, i sur IMAGES_PAR_PAQUET).
 static long long interpoler(long long depart, long long arrivee, int i)
 {
     return depart + (arrivee - depart) * i / IMAGES_PAR_PAQUET;
 }
 
-// Plus rien n'arrive : on prolonge la derniere vitesse, 100 ms au plus.
 static long long extrapoler(long long avant, long long dernier, long long depuisMs)
 {
     const long long dt = std::min<long long>(depuisMs, BORNE_MS);
@@ -240,8 +238,8 @@ static void rendreBande(const std::vector<long long>& positions, std::vector<std
     std::fill(profondeur.begin(), profondeur.end(), 0.0f);
     std::fill(pixels.begin(), pixels.end(), couleur(28, 30, 40));
     const Quat droit = {0, 0, 0, 1};
-    boite({{0.75f, 1.70f, 0.0f}, droit}, {0, 0, 0}, {0.12f, 0.08f, 0.12f}, 30, 190, 230);   // tete
-    boite({{-0.30f, 1.35f, 0.0f}, droit}, {0, 0, 0}, {0.035f, 0.025f, 0.10f}, 30, 190, 230); // main gauche
+    boite({{0.75f, 1.70f, 0.0f}, droit}, {0, 0, 0}, {0.12f, 0.08f, 0.12f}, 30, 190, 230); 
+    boite({{-0.30f, 1.35f, 0.0f}, droit}, {0, 0, 0}, {0.035f, 0.025f, 0.10f}, 30, 190, 230); 
     for (long long mm : positions)
     {
         const Pose main = {{mm * 0.001f, 1.35f, 0.0f}, droit};
