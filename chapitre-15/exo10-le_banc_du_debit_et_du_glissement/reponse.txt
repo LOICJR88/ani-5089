@@ -1,0 +1,8 @@
+Mon debit a vingt hertz :
+Chaque personne envoie un paquet de 92 octets : 8 octets d'en-tete et trois poses de 28 octets. A 20 envois par seconde, cela fait 1840 octets par seconde et par personne, soit 14720 octets par seconde pour 8 personnes, environ 14,4 ko/s. Les en-tetes UDP et IP ne sont pas comptes.
+
+Ce que coute la cadence d'affichage :
+Envoyer a 72 hertz au lieu de 20 fait passer le debit de 8 personnes de 14720 a 52992 octets par seconde, soit 38272 octets de plus et 3,6 fois plus. Ce surcout est inutile : on recoit a 20 hertz et on remplit entre les paquets par interpolation.
+
+Ce que je fais quand plus rien n'arrive :
+Je prolonge le mouvement avec la derniere vitesse connue, pendant 100 millisecondes au plus. Au-dela, la position ne bouge plus. Sans cette borne, une personne dont on n'a plus de nouvelles continuerait de glisser indefiniment.
