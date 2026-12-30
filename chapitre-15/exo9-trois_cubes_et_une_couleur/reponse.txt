@@ -1,0 +1,8 @@
+Ce que je vois si je me dessine moi-meme :
+Tout l'ecran prend une seule couleur, la mienne (orange dans mon essai). Le sol, le repere et les autres participants disparaissent, et on croit a une panne du rendu. En realite je recois mon propre paquet et je dessine ma tete la ou se trouve ma camera : je vois l'interieur du cube. Le remede est d'ignorer les paquets qui portent mon identifiant.
+
+Comment je sais ou l'autre regarde :
+Un petit bloc blanc est fixe sur la face avant de sa tete et tourne avec elle. Quand je le vois bien au centre de la tete, l'autre regarde vers moi. Quand il part sur le cote, l'autre regarde ailleurs, et quand je ne le vois plus, il me tourne le dos.
+
+Pourquoi trois cubes suffisent :
+La tete et les deux mains portent l'essentiel de l'intention : ou la personne regarde et ce qu'elle manipule. Le cerveau complete le reste. Un corps entier mal anime, avec des bras qui plient de travers, attirerait l'attention sur ses defauts et casserait la presence.
