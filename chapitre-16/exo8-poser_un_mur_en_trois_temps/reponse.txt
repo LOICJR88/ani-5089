@@ -1,0 +1,5 @@
+Mon pas d'aimantation : 10 centimetres. Les deux coins du mur sont arrondis a ce pas, ce qui permet aux murs de se toucher exactement sans corriger leur position a la main.
+
+Pourquoi l'apercu n'est pas un element : le fantome vit dans une variable separee et n'entre dans les donnees qu'au relachement. S'il etait un element, chaque mouvement de la main en creerait et en detruirait un, l'historique se remplirait a chaque image et annuler ne ramenerait qu'a l'image precedente au lieu de retirer le mur.
+
+Comment je desactive l'aimantation : je tiens la touche G pendant le geste, dans le simulateur. Tant qu'elle est tenue, le point vise est garde tel quel, au lieu d'etre arrondi a 10 centimetres.
