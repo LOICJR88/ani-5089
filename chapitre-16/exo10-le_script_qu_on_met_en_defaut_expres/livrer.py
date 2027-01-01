@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Script de livraison. Par defaut il verifie et montre ; il n'agit qu'avec --livrer."""
 import argparse
 import os
@@ -63,22 +62,18 @@ def main():
     p.add_argument("--livrer", action="store_true", help="agir pour de bon")
     args = p.parse_args()
 
-    # 1. Une configuration de mise au point rend malade.
     if args.config != "Release":
         arret("CONFIGURATION : " + args.config + " au lieu de Release")
     print("OK configuration Release")
 
-    # 2. Un paquet non signe ne s'installe pas.
     if not args.cle or not os.path.isfile(args.cle):
         arret("SANS CLE : aucune cle de signature trouvee")
     print("OK cle de signature presente")
 
-    # 3. Une cle commitee est compromise pour toujours.
     if dans_le_depot(args.cle):
         arret("CLE DANS LE DEPOT : deplacez-la hors du depot")
     print("OK cle hors du depot")
 
-    # 4 et 5. Exactement un appareil.
     adb = trouver_adb()
     prets = appareils_prets(lire_liste(args, adb))
     if len(prets) == 0:
@@ -87,7 +82,6 @@ def main():
         arret("PLUSIEURS APPAREILS : " + str(len(prets)) + " branches")
     print("OK un appareil : " + prets[0])
 
-    # Remarque qui ne bloque pas.
     if not os.path.isfile(args.journal):
         print("RAPPEL journal de portage absent (ne bloque pas)")
 
