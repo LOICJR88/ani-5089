@@ -1,0 +1,5 @@
+L'ordre de mes controles : d'abord la configuration, car une version de mise au point rend malade. Ensuite la cle absente, qui empeche l'installation, puis la cle dans le depot, qui la compromet pour toujours. Enfin les appareils. Le journal manquant ne fait qu'un rappel et ne bloque pas.
+
+Pourquoi il ne fait rien par defaut : un outil dangereux par defaut est un outil qu'on n'ose pas essayer. Sans l'option --livrer, il verifie, montre ce qu'il ferait et le dit.
+
+Un controle que j'ai ajoute apres l'avoir vu se tromper : sans appareil branche, mon script annoncait un appareil nomme List. Il comptait toutes les lignes contenant le mot device, donc aussi le titre List of devices attached. Je n'accepte maintenant qu'une ligne dont l'etat vaut exactement device.

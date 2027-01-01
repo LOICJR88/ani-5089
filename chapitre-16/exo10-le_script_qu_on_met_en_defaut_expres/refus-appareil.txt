@@ -1,0 +1,6 @@
+OK configuration Release
+OK cle de signature presente
+OK cle hors du depot
+SIMULATION : liste des appareils lue dans un fichier, pas par adb
+ARRET AUCUN APPAREIL : branchez-en un et acceptez la connexion
+RIEN N'A ETE FAIT

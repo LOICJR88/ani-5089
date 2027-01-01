@@ -1,0 +1,2 @@
+ARRET CONFIGURATION : Debug au lieu de Release
+RIEN N'A ETE FAIT

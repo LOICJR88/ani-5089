@@ -1,0 +1,8 @@
+OK configuration Release
+OK cle de signature presente
+OK cle hors du depot
+SIMULATION : liste des appareils lue dans un fichier, pas par adb
+OK un appareil : ABC123
+RAPPEL journal de portage absent (ne bloque pas)
+Ce que je ferais : installer le paquet sur ABC123
+RIEN N'A ETE FAIT : relancez avec --livrer pour agir
