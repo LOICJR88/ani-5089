@@ -1,4 +1,3 @@
-// Historique a deux piles : chaque commande porte l'etat d'avant ET d'apres.
 #pragma once
 #include <stdio.h>
 
@@ -9,9 +8,9 @@ const int MAX_COMMANDES = 64;
 
 struct Element {
     bool present = false;
-    float x = 0.f, y = 0.f, z = 0.f;     // centre
-    float sx = 0.f, sy = 0.f, sz = 0.f;  // taille
-    float r = 0.f, v = 0.f, b = 0.f;     // teinte
+    float x = 0.f, y = 0.f, z = 0.f;    
+    float sx = 0.f, sy = 0.f, sz = 0.f;  
+    float r = 0.f, v = 0.f, b = 0.f;    
 };
 
 struct Commande {
@@ -29,7 +28,7 @@ struct Pile {
 
 struct Lieu {
     Element elements[MAX_ELEMENTS];
-    int prochainId = 0;  // monte toujours, jamais reutilise
+    int prochainId = 0;  
     Pile faites;
     Pile defaites;
 
@@ -41,7 +40,6 @@ struct Lieu {
         return total;
     }
 
-    // Action NEUVE : elle vide la pile de refaire.
     void Executer(int id, const Element &apres) {
         Commande cmd;
         cmd.id = id;
@@ -103,13 +101,11 @@ inline Element Objet(float x, float y, float z, float sx, float sy, float sz,
 
 const int NB_ACTIONS = 15;
 
-// Joue l'action numero i (1 a 15). Ids : 0=mur A, 1=mur B, 2=meuble C, 3=meuble D.
-// journal peut valoir nullptr.
 inline void Jouer(Lieu &l, int i, const char *journal) {
     const char *nom = "";
     bool ok = true;
     switch (i) {
-        case 1:  nom = "ANNULER"; ok = l.Annuler(); break;  // refusee : rien avant
+        case 1:  nom = "ANNULER"; ok = l.Annuler(); break;  
         case 2:  nom = "POSER"; l.Poser(Objet(-1.1f, 0.6f, -0.8f, 0.8f, 1.2f, 0.1f, 0.85f, 0.35f, 0.25f)); break;
         case 3:  nom = "POSER"; l.Poser(Objet(0.f, 0.6f, -0.8f, 0.8f, 1.2f, 0.1f, 0.25f, 0.45f, 0.90f)); break;
         case 4:  nom = "POSER"; l.Poser(Objet(-0.7f, 0.25f, 0.1f, 0.5f, 0.5f, 0.5f, 0.25f, 0.80f, 0.35f)); break;
@@ -122,7 +118,7 @@ inline void Jouer(Lieu &l, int i, const char *journal) {
         case 11: nom = "ANNULER"; ok = l.Annuler(); break;
         case 12: nom = "REFAIRE"; ok = l.Refaire(); break;
         case 13: nom = "POSER"; l.Poser(Objet(0.f, 0.15f, 0.7f, 1.0f, 0.3f, 0.4f, 0.95f, 0.80f, 0.20f)); break;
-        case 14: nom = "REFAIRE"; ok = l.Refaire(); break;  // refusee : refaire efface
+        case 14: nom = "REFAIRE"; ok = l.Refaire(); break;  
         case 15: nom = "ANNULER"; ok = l.Annuler(); break;
         default: return;
     }
@@ -136,4 +132,4 @@ inline void Jouer(Lieu &l, int i, const char *journal) {
     }
 }
 
-} // namespace histo
+}
