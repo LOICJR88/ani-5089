@@ -1,0 +1,5 @@
+Pourquoi ma commande porte l'etat d'avant : pour annuler, je recopie simplement cet etat, sans avoir a deviner l'instruction inverse. Annuler une pose redonne un element absent, annuler une suppression redonne l'element avec sa place, sa taille et sa couleur. L'etat d'apres sert a refaire de la meme facon.
+
+Ce qui arrive si je ne vide pas la pile de refaire : apres des annulations, une action neuve change le lieu. Les commandes restees dans la pile ont ete calculees sur un lieu qui n'existe plus, et les refaire melangerait l'ancien futur avec le nouveau.
+
+Une action que j'ai eu du mal a annuler : la suppression. Retirer un element est facile, mais le faire revenir est impossible avec seulement son identifiant. La commande doit garder l'element complet avant de le retirer.
